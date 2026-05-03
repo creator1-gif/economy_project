@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Renaissance — Secondhand Style | Restored Vintage Clothing</title>
+  <meta name="description" content="Shop beautifully restored vintage clothing at Renaissance. Sustainable secondhand fashion — jackets, hoodies, jeans & more. Based in Shkodër, Albania.">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌿</text></svg>">
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar" id="navbar">
+  <div class="nav-inner">
+    <a href="#" class="nav-logo" onclick="showPage('home')">
+      <img src="images/logo.png" alt="Renaissance Logo" onerror="this.style.display='none'">
+      <span>Renaissance</span>
+    </a>
+    <div class="nav-links" id="navLinks">
+      <a href="#" onclick="showPage('home')">Home</a>
+      <a href="#products" onclick="showPage('home');setTimeout(()=>document.getElementById('products').scrollIntoView({behavior:'smooth'}),100)">Shop</a>
+      <a href="#about" onclick="showPage('home');setTimeout(()=>document.getElementById('about').scrollIntoView({behavior:'smooth'}),100)">About</a>
+      <a href="#reviews" onclick="showPage('home');setTimeout(()=>document.getElementById('reviews').scrollIntoView({behavior:'smooth'}),100)">Reviews</a>
+      <a href="https://www.instagram.com/rebirth.your.style?igsh=MXV5ZGVtY3hoM2l1bw==" target="_blank" rel="noopener">📷 Instagram</a>
+    </div>
+    <div class="nav-cart" id="cartToggle" onclick="toggleCart()">
+      🛒 <span class="cart-count" id="cartCount">0</span>
+    </div>
+    <div class="nav-hamburger" id="hamburger" onclick="toggleMobileNav()">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+</nav>
+
+<!-- CART SIDEBAR -->
+<div class="cart-overlay" id="cartOverlay" onclick="toggleCart()"></div>
+<div class="cart-sidebar" id="cartSidebar">
+  <div class="cart-header">
+    <h3>🛒 Your Cart</h3>
+    <button class="cart-close" onclick="toggleCart()">✕</button>
+  </div>
+  <div class="cart-items" id="cartItems">
+    <div class="cart-empty" id="cartEmpty">
+      <div class="empty-icon">🛍️</div>
+      <p>Your cart is empty</p>
+      <p style="font-size:0.8rem;margin-top:8px">Start shopping to add items</p>
+    </div>
+  </div>
+  <div class="cart-footer" id="cartFooter" style="display:none">
+    <div class="cart-total">
+      <span>Total</span>
+      <span id="cartTotal">€0.00</span>
+    </div>
+    <button class="checkout-btn" onclick="goToCheckout()">Proceed to Checkout</button>
+  </div>
+</div>
+
+<!-- ============ HOME PAGE ============ -->
+<div class="page active" id="homePage">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="container hero-content">
+      <div class="hero-text">
+        <div class="hero-badges">
+          <span class="hero-badge">🌿 Eco-Friendly</span>
+          <span class="hero-badge">♻️ Second-Hand</span>
+          <span class="hero-badge">✨ Restored</span>
+        </div>
+        <h1>Give Clothes <span>a Second Life</span></h1>
+        <p>Beautifully restored vintage clothing at affordable prices. Each piece is hand-selected and revived with care — sustainable fashion that looks amazing.</p>
+        <div>
+          <button class="btn-primary" onclick="document.getElementById('products').scrollIntoView({behavior:'smooth'})">
+            Shop Now →
+          </button>
+          <button class="btn-secondary" onclick="document.getElementById('about').scrollIntoView({behavior:'smooth'})">
+            Our Story
+          </button>
+        </div>
+      </div>
+      <div class="hero-img">
+        <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=600&h=700&fit=crop" alt="Vintage clothing rack">
+        <div class="hero-floating f1"><span class="emoji">♻️</span> 250+ Items Restored</div>
+        <div class="hero-floating f2"><span class="emoji">⭐</span> 4.9 Star Rating</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section class="section" id="about">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-label">Why Renaissance</span>
+        <h2>Fashion That Makes a Difference</h2>
+        <p>We restore pre-loved clothing to pristine condition, giving every garment a second chance at being loved.</p>
+      </div>
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon">🌱</div>
+          <h3>Eco-Friendly</h3>
+          <p>Every purchase saves clothing from landfills. Sustainable fashion for a greener planet.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">✂️</div>
+          <h3>Hand-Restored</h3>
+          <p>Each piece is carefully cleaned, repaired, and restored by our skilled team.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">💰</div>
+          <h3>Affordable Style</h3>
+          <p>Premium quality vintage clothing at prices that won't break the bank.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRODUCTS -->
+  <section class="section" id="products" style="background:#f5f0e8">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-label">Our Collection</span>
+        <h2>Shop Restored Pieces</h2>
+        <p>Each item has been hand-picked and lovingly restored. One-of-a-kind finds at unbeatable prices.</p>
+      </div>
+      <div class="filter-bar">
+        <button class="filter-btn active" onclick="filterProducts('all', this)">All</button>
+        <button class="filter-btn" onclick="filterProducts('jackets', this)">Jackets</button>
+        <button class="filter-btn" onclick="filterProducts('tops', this)">Tops & Hoodies</button>
+        <button class="filter-btn" onclick="filterProducts('bottoms', this)">Bottoms</button>
+        <button class="filter-btn" onclick="filterProducts('shoes', this)">Shoes</button>
+        <button class="filter-btn" onclick="filterProducts('premium', this)">Premium</button>
+      </div>
+      <div class="products-grid" id="productsGrid"></div>
+    </div>
+  </section>
+
+  <!-- REVIEWS -->
+  <section class="section" id="reviews">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-label">Customer Love</span>
+        <h2>What Our Customers Say</h2>
+        <p>Real reviews from real people who gave pre-loved fashion a chance.</p>
+      </div>
+      <div class="reviews-grid" id="reviewsGrid"></div>
+      <div class="review-form-section">
+        <div class="review-form">
+          <h3>✍️ Leave a Review</h3>
+          <div class="form-group">
+            <label>Your Name</label>
+            <input type="text" id="reviewName" placeholder="Enter your name">
+          </div>
+          <div class="form-group">
+            <label>Rating</label>
+            <div class="star-rating" id="starRating">
+              <span onclick="setRating(1)">★</span>
+              <span onclick="setRating(2)">★</span>
+              <span onclick="setRating(3)">★</span>
+              <span onclick="setRating(4)">★</span>
+              <span onclick="setRating(5)">★</span>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Your Review</label>
+            <textarea id="reviewText" placeholder="Tell us about your experience..."></textarea>
+          </div>
+          <button class="btn-primary" onclick="submitReview()" style="width:100%;justify-content:center">Submit Review</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INSTAGRAM -->
+  <section class="insta-section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-label" style="background:rgba(255,255,255,0.1);color:#fff">Follow Us</span>
+        <h2>@rebirth.your.style</h2>
+        <p>Follow our journey on Instagram for the latest drops, behind-the-scenes restorations, and style inspo.</p>
+      </div>
+      <div class="insta-grid">
+        <a href="https://www.instagram.com/rebirth.your.style?igsh=MXV5ZGVtY3hoM2l1bw==" target="_blank" class="insta-item"><img src="https://images.unsplash.com/photo-1489987707025-afc232f7ea0f?w=400&h=400&fit=crop" alt="Vintage clothing"></a>
+        <a href="https://www.instagram.com/rebirth.your.style?igsh=MXV5ZGVtY3hoM2l1bw==" target="_blank" class="insta-item"><img src="https://images.unsplash.com/photo-1558171813-4c088753af8f?w=400&h=400&fit=crop" alt="Fashion style"></a>
+        <a href="https://www.instagram.com/rebirth.your.style?igsh=MXV5ZGVtY3hoM2l1bw==" target="_blank" class="insta-item"><img src="https://images.unsplash.com/photo-1525507119028-ed4c629a60a3?w=400&h=400&fit=crop" alt="Secondhand find"></a>
+        <a href="https://www.instagram.com/rebirth.your.style?igsh=MXV5ZGVtY3hoM2l1bw==" target="_blank" class="insta-item"><img src="https://images.unsplash.com/photo-1551232864-3f0890e580d9?w=400&h=400&fit=crop" alt="Restored piece"></a>
+      </div>
+      <div class="insta-cta">
+        <a href="https://www.instagram.com/rebirth.your.style?igsh=MXV5ZGVtY3hoM2l1bw==" target="_blank" class="insta-btn">
+          📸 Follow on Instagram
+        </a>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ============ CHECKOUT PAGE ============ -->
+<div class="page" id="checkoutPage">
+  <div class="container checkout-page">
+    <div class="section-header">
+      <span class="section-label">Secure Checkout</span>
+      <h2>Complete Your Order</h2>
+    </div>
+
+    <div id="checkoutContent">
+      <div class="checkout-grid">
+        <div class="checkout-form-card">
+          <div class="checkout-step">
+            <h3><span class="step-number">1</span> Contact Information</h3>
+            <div class="form-row">
+              <div class="form-group"><label>First Name</label><input type="text" id="firstName" placeholder="Eraldo" required></div>
+              <div class="form-group"><label>Last Name</label><input type="text" id="lastName" placeholder="Doe" required></div>
+            </div>
+            <div class="form-group"><label>Email</label><input type="email" id="email" placeholder="you@example.com" required></div>
+            <div class="form-group"><label>Phone</label><input type="tel" id="phone" placeholder="+355 69 123 4567" required></div>
+          </div>
+
+          <div class="checkout-step">
+            <h3><span class="step-number">2</span> Shipping Address</h3>
+            <div class="form-group"><label>Address</label><input type="text" id="address" placeholder="Rruga e Drinit, Nr. 15" required></div>
+            <div class="form-row">
+              <div class="form-group"><label>City</label><input type="text" id="city" placeholder="Shkodër" required></div>
+              <div class="form-group"><label>Postal Code</label><input type="text" id="postal" placeholder="4001" required></div>
+            </div>
+            <div class="form-group"><label>Country</label>
+              <select id="country"><option>Albania</option><option>Kosovo</option><option>North Macedonia</option><option>Montenegro</option><option>Italy</option><option>Greece</option></select>
+            </div>
+          </div>
+
+          <div class="checkout-step">
+            <h3><span class="step-number">3</span> Payment Method</h3>
+            <div class="form-group">
+              <select id="paymentMethod" onchange="togglePayment()">
+                <option value="cod">Cash on Delivery</option>
+                <option value="card">Credit/Debit Card</option>
+                <option value="bank">Bank Transfer</option>
+              </select>
+            </div>
+            <div id="cardFields" style="display:none">
+              <div class="form-group"><label>Card Number</label><input type="text" id="cardNumber" placeholder="4242 4242 4242 4242" maxlength="19"></div>
+              <div class="form-row">
+                <div class="form-group"><label>Expiry</label><input type="text" id="cardExpiry" placeholder="MM/YY" maxlength="5"></div>
+                <div class="form-group"><label>CVV</label><input type="text" id="cardCvv" placeholder="123" maxlength="4"></div>
+              </div>
+            </div>
+            <div id="bankFields" style="display:none">
+              <div style="background:var(--bg);padding:16px;border-radius:8px;font-size:0.9rem">
+                <p><strong>Bank:</strong> Banka Kombëtare Tregtare</p>
+                <p><strong>IBAN:</strong> AL35 2021 1109 0000 0000 0012 34</p>
+                <p><strong>Reference:</strong> Your order number (shown after placing order)</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <div class="checkout-summary">
+            <h3>Order Summary</h3>
+            <div id="checkoutItems"></div>
+            <hr class="summary-divider">
+            <div class="summary-item"><span>Subtotal</span><span id="checkoutSubtotal">€0.00</span></div>
+            <div class="summary-item"><span>Shipping</span><span id="checkoutShipping">€2.50</span></div>
+            <hr class="summary-divider">
+            <div class="summary-item summary-total"><span>Total</span><span id="checkoutTotal">€0.00</span></div>
+            <button class="place-order-btn" onclick="placeOrder()">🔒 Place Order</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="order-success" id="orderSuccess">
+      <div class="success-icon">🎉</div>
+      <h2>Order Placed Successfully!</h2>
+      <p style="color:var(--text-light);margin-bottom:8px">Thank you for shopping sustainably with Renaissance.</p>
+      <p style="font-weight:600;font-size:1.1rem;margin-bottom:24px">Order #<span id="orderNumber"></span></p>
+      <p style="color:var(--text-light);font-size:0.9rem;margin-bottom:24px">A confirmation email will be sent to your address. You can also follow us on Instagram for updates!</p>
+      <button class="btn-primary" onclick="showPage('home');window.scrollTo(0,0)">Continue Shopping</button>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="nav-logo" style="margin-bottom:8px">
+          <img src="images/logo.png" alt="Logo" style="width:45px;height:45px;border-radius:50%" onerror="this.style.display='none'">
+          <span style="color:#fff;font-family:'Playfair Display',serif;font-size:1.3rem">Renaissance</span>
+        </div>
+        <p>Restored vintage clothing for the conscious shopper. We give clothes a second life — sustainably, affordably, beautifully.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Shop</h4>
+        <a href="#" onclick="filterProducts('jackets');showPage('home')">Jackets</a>
+        <a href="#" onclick="filterProducts('tops');showPage('home')">Tops & Hoodies</a>
+        <a href="#" onclick="filterProducts('bottoms');showPage('home')">Bottoms</a>
+        <a href="#" onclick="filterProducts('shoes');showPage('home')">Shoes</a>
+        <a href="#" onclick="filterProducts('premium');showPage('home')">Premium</a>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <a href="#about" onclick="showPage('home')">About Us</a>
+        <a href="#reviews" onclick="showPage('home')">Reviews</a>
+        <a href="https://www.instagram.com/rebirth.your.style?igsh=MXV5ZGVtY3hoM2l1bw==" target="_blank">Instagram</a>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <a href="#">📍 Parrucë, Shkodër</a>
+        <a href="https://www.instagram.com/rebirth.your.style?igsh=MXV5ZGVtY3hoM2l1bw==" target="_blank">📸 @rebirth.your.style</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 Renaissance — Secondhand Style. All rights reserved. ReVive Clothing.</p>
+    </div>
+  </div>
+</footer>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
